@@ -1,0 +1,49 @@
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2><i class="fas fa-robot"></i> Chatbot AI</h2>
+    <button class="sidebar-toggle" onclick="toggleSidebar()">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+  
+  <nav class="sidebar-nav">
+    <a href="/dashboard" class="nav-item <%= typeof page !== 'undefined' && page === 'dashboard' ? 'active' : '' %>">
+      <i class="fas fa-home"></i>
+      <span>Dashboard</span>
+    </a>
+    
+    <a href="/chat-ai" class="nav-item <%= typeof page !== 'undefined' && page === 'chat-ai' ? 'active' : '' %>">
+      <i class="fas fa-comments"></i>
+      <span>Chat AI</span>
+    </a>
+    
+    <a href="/customers" class="nav-item <%= typeof page !== 'undefined' && page === 'customers' ? 'active' : '' %>">
+      <i class="fas fa-users"></i>
+      <span>Thông Tin Khách Hàng</span>
+    </a>
+    
+    <div class="nav-divider"></div>
+    
+    <a href="/logout" class="nav-item">
+      <i class="fas fa-sign-out-alt"></i>
+      <span>Đăng Xuất</span>
+    </a>
+  </nav>
+  
+  <div class="sidebar-footer">
+    <small>© 2026 Chatbot AI</small>
+  </div>
+</div>
+
+<script>
+  function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    sidebar.classList.toggle('collapsed');
+    localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));
+  }
+
+  // Restore sidebar state
+  if (localStorage.getItem('sidebarCollapsed') === 'true') {
+    document.getElementById('sidebar').classList.add('collapsed');
+  }
+</script>

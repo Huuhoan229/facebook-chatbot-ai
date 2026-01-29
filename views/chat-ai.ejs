@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat AI - Chatbot AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/sidebar') %>
+  
+  <div class="main-content">
+    <%- include('partials/header', { title: 'Chat AI' }) %>
+    
+    <div class="content-area">
+      <!-- Tabs Navigation -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('training')">
+          <i class="fas fa-graduation-cap"></i> Training AI
+        </button>
+        <button class="tab-btn" onclick="switchTab('products')">
+          <i class="fas fa-box"></i> Sản Phẩm
+        </button>
+        <button class="tab-btn" onclick="switchTab('gifts')">
+          <i class="fas fa-gift"></i> Quà Tặng
+        </button>
+        <button class="tab-btn" onclick="switchTab('gallery')">
+          <i class="fas fa-images"></i> Kho Ảnh
+        </button>
+        <button class="tab-btn" onclick="switchTab('logic')">
+          <i class="fas fa-shield-alt"></i> Luật Thép
+        </button>
+        <button class="tab-btn" onclick="switchTab('settings')">
+          <i class="fas fa-cog"></i> Cài Đặt
+        </button>
+        <button class="tab-btn" onclick="switchTab('ai-config')">
+          <i class="fas fa-robot"></i> Kết Nối AI
+        </button>
+        <button class="tab-btn" onclick="switchTab('billing')">
+          <i class="fas fa-file-invoice-dollar"></i> Bill
+        </button>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="tab-content">
+        
+        <!-- Training AI -->
+        <div id="training-tab" class="tab-pane active">
+          <div class="card">
+            <div class="card-header">
+              <h3>Training AI - Hướng Dẫn Bot</h3>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label>System Prompt (Hướng dẫn cho AI)</label>
+                <textarea id="trainingPrompt" rows="8" class="form-control" placeholder="Nhập prompt để training AI..."></textarea>
+                <small class="text-muted">Ví dụ: "Bạn là trợ lý bán hàng chuyên nghiệp, thân thiện và nhiệt tình..."</small>
+              </div>
+              <button onclick="saveTrainingPrompt()" class="btn btn-primary">
+                <i class="fas fa-save"></i> Lưu Training
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sản Phẩm -->
+        <div id="products-tab" class="tab-pane">
+          <div class="card">
+            <div class="card-header">
+              <h3>Quản Lý Sản Phẩm</h3>
+              <button onclick="openProductModal()" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Thêm Sản Phẩm
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Ảnh</th>
+                      <th>Tên sản phẩm</th>
+                      <th>Giá</th>
+                      <th>Freeship</th>
+                      <th>Quà tặng</th>
+                      <th>Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="productsTableBody">
+                    <!-- Data will be loaded here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quà Tặng -->
+        <div id="gifts-tab" class="tab-pane">
+          <div class="card">
+            <div class="card-header">
+              <h3>Quản Lý Quà Tặng</h3>
+              <button onclick="openGiftModal()" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Thêm Quà Tặng
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Ảnh</th>
+                      <th>Tên quà</th>
+                      <th>Mô tả</th>
+                      <th>Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="giftsTableBody">
+                    <!-- Data will be loaded here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kho Ảnh -->
+        <div id="gallery-tab" class="tab-pane">
+          <div class="card">
+            <div class="card-header">
+              <h3>Kho Ảnh Sản Phẩm</h3>
+              <button onclick="openGalleryModal()" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Thêm Ảnh
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="gallery-grid" id="galleryGrid">
+                <!-- Images will be loaded here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Luật Thép -->
+        <div id="logic-tab" class="tab-pane">
+          <div class="card">
+            <div class="card-header">
+              <h3>Luật Thép - Quy Tắc Bắt Buộc</h3>
+            </div>
+            <div class="card-body">
+              <div class="alert alert-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                  <strong>Các luật thép được áp dụng tự động:</strong>
+                  <ul>
+                    <li>Bot KHÔNG ĐƯỢC tự ý bịa thông tin sản phẩm</li>
+                    <li>Bot KHÔNG ĐƯỢC sửa đổi giá, mô tả sản phẩm</li>
+                    <li>Bot CHỈ tư vấn các sản phẩm có trong database</li>
+                    <li>Bot PHẢI nêu rõ nếu không có thông tin</li>
+                    <li>Bot KHÔNG hứa hẹn những gì không có trong dữ liệu</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="text-muted">Các luật này được nhúng sẵn vào system prompt và không thể tắt để đảm bảo bot luôn đưa ra thông tin chính xác.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cài Đặt -->
+        <div id="settings-tab" class="tab-pane">
+          <div class="card">
+            <div class="card-header">
+              <h3>Cài Đặt Bot</h3>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="switch-label">
+                  <input type="checkbox" id="botEnabled" class="switch-input">
+                  <span class="switch-slider"></span>
+                  <span class="switch-text">Bật/Tắt Bot</span>
+                </label>
+              </div>
+
+              <hr>
+
+              <h4>Thông Tin Yêu Cầu Từ Khách Hàng</h4>
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="requireName">
+                  <span>Yêu cầu Tên</span>
+                </label>
+              </div>
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="requirePhone">
+                  <span>Yêu cầu Số Điện Thoại</span>
+                </label>
+              </div>
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="requireAddress">
+                  <span>Yêu cầu Địa Chỉ</span>
+                </label>
+              </div>
+
+              <button onclick="saveSettings()" class="btn btn-primary">
+                <i class="fas fa-save"></i> Lưu Cài Đặt
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kết Nối AI -->
+        <div id="ai-config-tab" class="tab-pane">
+          <div class="card">
+            <div class="card-header">
+              <h3>Kết Nối AI Provider</h3>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Provider</th>
+                      <th>Model</th>
+                      <th>Chi phí (VNĐ/1M tokens)</th>
+                      <th>API Key</th>
+                      <th>Trạng thái</th>
+                      <th>Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="aiConfigTableBody">
+                    <!-- Data will be loaded here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Billing -->
+        <div id="billing-tab" class="tab-pane">
+          <div class="card">
+            <div class="card-header">
+              <h3>Thống Kê Chi Phí</h3>
+            </div>
+            <div class="card-body">
+              <div class="filter-group">
+                <input type="date" id="startDate" class="form-control">
+                <span>đến</span>
+                <input type="date" id="endDate" class="form-control">
+                <button onclick="filterBilling()" class="btn btn-secondary">
+                  <i class="fas fa-filter"></i> Lọc
+                </button>
+              </div>
+
+              <div class="stats-summary">
+                <div class="stat-card">
+                  <div class="stat-label">Tổng Tokens</div>
+                  <div class="stat-value" id="totalTokens">0</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">Tổng Chi Phí</div>
+                  <div class="stat-value" id="totalCost">0 VNĐ</div>
+                </div>
+              </div>
+
+              <div class="table-responsive mt-4">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Thời gian</th>
+                      <th>AI Provider</th>
+                      <th>Model</th>
+                      <th>Tokens</th>
+                      <th>Chi phí (VNĐ)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="billingTableBody">
+                    <!-- Data will be loaded here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <%- include('partials/modals') %>
+
+  <script src="/js/chat-ai.js"></script>
+</body>
+</html>

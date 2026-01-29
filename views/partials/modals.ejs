@@ -1,0 +1,248 @@
+<!-- Product Modal -->
+<div id="productModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="productModalTitle">Thêm Sản Phẩm</h3>
+      <button onclick="closeProductModal()" class="btn-close">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="productForm" enctype="multipart/form-data">
+        <input type="hidden" id="productId">
+        
+        <div class="form-group">
+          <label>Tên sản phẩm *</label>
+          <input type="text" id="productName" class="form-control" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Giá (VNĐ) *</label>
+          <input type="number" id="productPrice" class="form-control" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Mô tả</label>
+          <textarea id="productDescription" class="form-control" rows="4"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>Ảnh bìa sản phẩm</label>
+          <input type="file" id="productCoverImage" class="form-control" accept="image/*">
+          <img id="productImagePreview" class="image-preview" style="display:none;">
+        </div>
+        
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="productFreeship">
+            <span>Freeship</span>
+          </label>
+        </div>
+        
+        <div class="form-group">
+          <label>Quà tặng kèm theo</label>
+          <div id="giftsCheckboxes" class="checkboxes-grid">
+            <!-- Will be populated dynamically -->
+          </div>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" onclick="closeProductModal()" class="btn btn-secondary">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Gift Modal -->
+<div id="giftModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Thêm Quà Tặng</h3>
+      <button onclick="closeGiftModal()" class="btn-close">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="giftForm" enctype="multipart/form-data">
+        <div class="form-group">
+          <label>Tên quà tặng *</label>
+          <input type="text" id="giftName" class="form-control" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Mô tả</label>
+          <textarea id="giftDescription" class="form-control" rows="3"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>Ảnh quà tặng</label>
+          <input type="file" id="giftImage" class="form-control" accept="image/*">
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" onclick="closeGiftModal()" class="btn btn-secondary">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Gallery Modal -->
+<div id="galleryModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Thêm Ảnh Vào Kho</h3>
+      <button onclick="closeGalleryModal()" class="btn-close">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="galleryForm" enctype="multipart/form-data">
+        <div class="form-group">
+          <label>Chọn sản phẩm *</label>
+          <select id="galleryProductId" class="form-control" required>
+            <option value="">-- Chọn sản phẩm --</option>
+            <!-- Will be populated dynamically -->
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>Ảnh *</label>
+          <input type="file" id="galleryImage" class="form-control" accept="image/*" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Mô tả ảnh *</label>
+          <textarea id="galleryDescription" class="form-control" rows="3" required placeholder="Ví dụ: Hình ảnh chi tiết bên trong sản phẩm"></textarea>
+          <small class="text-muted">Mô tả này sẽ được AI sử dụng để quyết định khi nào gửi ảnh này cho khách hàng</small>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" onclick="closeGalleryModal()" class="btn btn-secondary">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- AI Config Modal -->
+<div id="aiConfigModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Cấu Hình AI</h3>
+      <button onclick="closeAIConfigModal()" class="btn-close">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="aiConfigForm">
+        <input type="hidden" id="aiConfigId">
+        
+        <div class="form-group">
+          <label>Provider</label>
+          <input type="text" id="aiProvider" class="form-control" readonly>
+        </div>
+        
+        <div class="form-group">
+          <label>Model</label>
+          <input type="text" id="aiModel" class="form-control" readonly>
+        </div>
+        
+        <div class="form-group">
+          <label>API Key *</label>
+          <input type="text" id="aiApiKey" class="form-control" required placeholder="Nhập API key">
+        </div>
+        
+        <div class="form-group">
+          <label>Chi phí (VNĐ/1M tokens)</label>
+          <input type="number" id="aiCost" class="form-control" step="0.01">
+          <small class="text-muted">Tỷ giá mặc định: 1 USD = 25,000 VNĐ</small>
+        </div>
+        
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="aiEnabled">
+            <span>Kích hoạt</span>
+          </label>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" onclick="closeAIConfigModal()" class="btn btn-secondary">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .modal-content {
+    background: white;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  
+  .modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .modal-header h3 {
+    margin: 0;
+  }
+  
+  .modal-body {
+    padding: 1.5rem;
+  }
+  
+  .modal-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+  }
+  
+  .btn-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #666;
+  }
+  
+  .image-preview {
+    max-width: 200px;
+    margin-top: 1rem;
+    border-radius: 8px;
+  }
+  
+  .checkboxes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.5rem;
+  }
+</style>

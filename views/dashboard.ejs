@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Chatbot AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/sidebar') %>
+  
+  <div class="main-content">
+    <%- include('partials/header', { title: 'Dashboard' }) %>
+    
+    <div class="content-area">
+      <div class="dashboard-grid">
+        <!-- Kết nối Facebook -->
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fab fa-facebook"></i> Kết Nối Facebook</h3>
+          </div>
+          <div class="card-body">
+            <% if (isConnected) { %>
+              <div class="status-badge success">
+                <i class="fas fa-check-circle"></i> Đã kết nối
+              </div>
+              <p class="text-muted mt-3">Fanpage của bạn đã được kết nối thành công với chatbot.</p>
+            <% } else { %>
+              <div class="status-badge warning">
+                <i class="fas fa-exclamation-circle"></i> Chưa kết nối
+              </div>
+              <a href="/auth/facebook" class="btn btn-primary mt-3">
+                <i class="fab fa-facebook"></i> Đăng nhập với Facebook
+              </a>
+              <p class="text-muted mt-2">Kết nối fanpage để chatbot có thể hoạt động</p>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- Thống kê nhanh -->
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fas fa-chart-line"></i> Thống Kê Hôm Nay</h3>
+          </div>
+          <div class="card-body">
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-label">Tin nhắn</div>
+                <div class="stat-value" id="todayMessages">0</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Khách hàng mới</div>
+                <div class="stat-value" id="todayCustomers">0</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Token sử dụng</div>
+                <div class="stat-value" id="todayTokens">0</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Chi phí (VNĐ)</div>
+                <div class="stat-value" id="todayCost">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Webhook Setup -->
+        <div class="card full-width">
+          <div class="card-header">
+            <h3><i class="fas fa-cog"></i> Cấu Hình Webhook Facebook</h3>
+          </div>
+          <div class="card-body">
+            <div class="webhook-info">
+              <p><strong>Callback URL:</strong></p>
+              <div class="code-block">
+                <code id="webhookUrl"></code>
+                <button class="btn-icon" onclick="copyWebhookUrl()">
+                  <i class="fas fa-copy"></i>
+                </button>
+              </div>
+              
+              <p class="mt-3"><strong>Verify Token:</strong></p>
+              <div class="code-block">
+                <code>MY_VERIFY_TOKEN_123</code>
+                <button class="btn-icon" onclick="copyText('MY_VERIFY_TOKEN_123')">
+                  <i class="fas fa-copy"></i>
+                </button>
+              </div>
+
+              <div class="alert alert-info mt-3">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                  <strong>Hướng dẫn cấu hình:</strong>
+                  <ol>
+                    <li>Vào Facebook Developer Console</li>
+                    <li>Chọn ứng dụng của bạn → Messenger → Settings</li>
+                    <li>Thêm Callback URL và Verify Token vào phần Webhooks</li>
+                    <li>Subscribe to: messages, messaging_postbacks</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Load thống kê
+    async function loadStats() {
+      try {
+        const response = await fetch('/api/token-usage?start_date=' + new Date().toISOString().split('T')[0]);
+        const data = await response.json();
+        
+        const totalTokens = data.reduce((sum, item) => sum + item.tokens_used, 0);
+        const totalCost = data.reduce((sum, item) => sum + item.cost_vnd, 0);
+        
+        document.getElementById('todayMessages').textContent = data.length;
+        document.getElementById('todayTokens').textContent = totalTokens.toLocaleString();
+        document.getElementById('todayCost').textContent = totalCost.toLocaleString('vi-VN');
+      } catch (error) {
+        console.error('Error loading stats:', error);
+      }
+    }
+
+    // Set webhook URL
+    document.getElementById('webhookUrl').textContent = window.location.origin + '/webhook';
+
+    function copyWebhookUrl() {
+      copyText(window.location.origin + '/webhook');
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text);
+      alert('Đã copy!');
+    }
+
+    // Load stats khi trang load
+    loadStats();
+    setInterval(loadStats, 30000); // Refresh mỗi 30s
+  </script>
+</body>
+</html>

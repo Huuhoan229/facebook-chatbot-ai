@@ -1,0 +1,29 @@
+{
+  "name": "Facebook Chatbot AI",
+  "description": "AI-powered chatbot for Facebook Fanpage with admin dashboard",
+  "keywords": ["chatbot", "ai", "facebook", "messenger", "nodejs"],
+  "website": "https://github.com/yourusername/facebook-chatbot-ai",
+  "success_url": "/dashboard",
+  "env": {
+    "SESSION_SECRET": {
+      "description": "A secret key for session encryption",
+      "generator": "secret"
+    },
+    "FACEBOOK_APP_ID": {
+      "description": "Facebook App ID from developers.facebook.com"
+    },
+    "FACEBOOK_APP_SECRET": {
+      "description": "Facebook App Secret"
+    },
+    "CALLBACK_URL": {
+      "description": "OAuth callback URL (e.g., https://your-app.koyeb.app/auth/facebook/callback)"
+    },
+    "ADMIN_USERNAME": {
+      "description": "Admin username for dashboard login",
+      "value": "admin"
+    },
+    "ADMIN_PASSWORD": {
+      "description": "Admin password for dashboard login"
+    }
+  }
+}
